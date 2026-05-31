@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجريدة الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1a7a2e;
+    --green-dark: #125520;
+    --green-light: #e8f5eb;
+    --green-mid: #2e9e48;
+    --green-accent: #4cbb6c;
+    --red: #c0392b;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --border: #ddd;
+    --bg: #f4f4f2;
+    --white: #fff;
+    --card-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--green-dark);
+    color: #fff;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 2px solid var(--green-accent);
+  }
+  .top-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-bar-left { display: flex; gap: 16px; align-items: center; }
+  .top-bar-left a { color: #ccc; transition: color .2s; }
+  .top-bar-left a:hover { color: #fff; }
+  .top-bar-right { display: flex; gap: 10px; align-items: center; }
+  .social-icon {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    transition: background .2s;
+  }
+  .social-icon:hover { background: var(--green-accent); }
+  .lang-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .2s;
+  }
+  .lang-btn:hover { background: var(--green-accent); }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--green);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .logo-name {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .header-search {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    flex: 1;
+    max-width: 380px;
+  }
+  .header-search input {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    flex: 1;
+    direction: rtl;
+  }
+  .header-search button {
+    background: var(--green);
+    border: none;
+    color: #fff;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background .2s;
+  }
+  .header-search button:hover { background: var(--green-dark); }
+  .header-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    min-width: 110px;
+  }
+  .header-date .hijri { font-weight: 600; color: var(--green); font-size: 13px; }
+
+  /* BREAKING NEWS TICKER */
+  .breaking {
+    background: var(--green);
+    color: #fff;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .breaking-label {
+    background: var(--red);
+    padding: 7px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .breaking-label::before {
+    content: '●';
+    animation: blink 1s infinite;
+    font-size: 10px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .breaking-ticker {
+    padding: 7px 0;
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker-track {
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    font-size: 13px;
+    display: inline-block;
+  }
+  .ticker-track span { margin-left: 60px; }
+  @keyframes ticker { 0%{transform:translateX(-100%)} 100%{transform:translateX(100vw)} }
+
+  /* MAIN NAV */
+  nav.main-nav {
+    background: var(--green-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 13px 18px;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .2s;
+    border-bottom: 3px solid transparent;
+    position: relative;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border-bottom-color: var(--green-accent);
+  }
+  .nav-tab.home { color: #fff; font-size: 18px; padding: 10px 18px; }
+
+  /* SUB NAV */
+  .sub-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sub-nav-inner::-webkit-scrollbar { display: none; }
+  .sub-link {
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .sub-link:hover, .sub-link.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+    font-weight: 600;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media(max-width:900px) { .main-grid { grid-template-columns: 1fr; } }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--green);
+    padding: 8px 14px;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 4px 4px 0 0;
+  }
+  .section-title a { color: #cce8d0; font-size: 12px; font-weight: 400; }
+  .section-title a:hover { color: #fff; }
+  .section-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+  }
+
+  /* HERO FEATURED */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px;
+    margin-bottom: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+  .hero-main {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+  }
+  .hero-main img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s;
+  }
+  .hero-main:hover img { transform: scale(1.03); }
+  .hero-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 100%);
+    padding: 20px 14px 14px;
+    color: #fff;
+  }
+  .hero-overlay .category-badge {
+    background: var(--green);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .hero-overlay h2 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .hero-overlay h2:hover { color: var(--green-accent); }
+  .hero-overlay .meta { font-size: 11px; color: #bbb; margin-top: 5px; }
+
+  .hero-side { position: relative; overflow: hidden; min-height: 138px; }
+  .hero-side img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .hero-side:hover img { transform: scale(1.03); }
+  .hero-side-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+    padding: 14px 10px 8px;
+    color: #fff;
+  }
+  .hero-side-overlay h3 { font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+  .hero-side-overlay h3:hover { color: var(--green-accent); }
+  .hero-side-overlay .meta { font-size: 10px; color: #bbb; margin-top: 3px; }
+
+  /* NEWS LIST */
+  .news-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background .15s;
+    cursor: pointer;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item:hover { background: var(--green-light); }
+  .news-item-img {
+    width: 90px; height: 68px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .news-item-body { flex: 1; }
+  .news-item-body h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .news-item:hover h3 { color: var(--green-dark); }
+  .news-item-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 10px; align-items: center; }
+  .cat-label { color: var(--green); font-weight: 600; }
+
+  /* MOST READ */
+  .most-read-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .most-read-item:last-child { border-bottom: none; }
+  .most-read-item:hover { background: var(--green-light); }
+  .rank {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--green-accent);
+    min-width: 28px;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .most-read-text { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .most-read-item:hover .most-read-text { color: var(--green-dark); }
+  .most-read-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* CATEGORY SECTIONS */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .cat-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background .15s;
+    align-items: flex-start;
+  }
+  .cat-item:hover { background: var(--green-light); }
+  .cat-item:nth-child(odd) { border-left: 1px solid #f0f0f0; }
+  .cat-item img { width: 70px; height: 54px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+  .cat-item h4 { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .cat-item:hover h4 { color: var(--green-dark); }
+  .cat-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* SIDEBAR */
+  .sidebar-widget {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+  }
+  .widget-title {
+    background: var(--green);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .widget-title .icon { font-size: 16px; }
+
+  /* AD WIDGET */
+  .ad-placeholder {
+    background: #f0f4f1;
+    border: 1px dashed var(--green-accent);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    height: 250px;
+    margin-bottom: 20px;
+  }
+  .ad-placeholder span { font-size: 28px; }
+
+  /* WEATHER */
+  .weather-widget {
+    padding: 14px;
+  }
+  .weather-city { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 6px; }
+  .weather-temp { font-size: 32px; font-weight: 900; color: var(--text); line-height: 1; }
+  .weather-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .weather-row { display: flex; justify-content: space-between; margin-top: 12px; }
+  .weather-stat { text-align: center; font-size: 11px; color: var(--text-muted); }
+  .weather-stat strong { display: block; font-size: 13px; color: var(--text); }
+
+  /* OPINION SECTION */
+  .opinion-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background .15s;
+    align-items: center;
+  }
+  .opinion-item:last-child { border-bottom: none; }
+  .opinion-item:hover { background: var(--green-light); }
+  .opinion-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--green-accent);
+    flex-shrink: 0;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .opinion-body h4 { font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .opinion-author { font-size: 11px; color: var(--green); font-weight: 600; margin-top: 2px; }
+
+  /* MEDIA SECTION */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  .media-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    background: #000;
+  }
+  .media-card img { width: 100%; height: 90px; object-fit: cover; opacity: .8; transition: opacity .2s, transform .3s; display: block; }
+  .media-card:hover img { opacity: .6; transform: scale(1.05); }
+  .media-play {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--green);
+  }
+  .media-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,.65);
+    color: #fff;
+    font-size: 10px;
+    padding: 4px 6px;
+    line-height: 1.3;
+  }
+
+  /* TABS IN SECTION */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+  }
+  .tab-btn {
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    font-family: 'Cairo', sans-serif;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+  .tab-btn:hover { color: var(--green); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,.8);
+    margin-top: 30px;
+  }
+  .footer-top {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+  .footer-col h5 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 7px; }
+  .footer-col ul li a { color: rgba(255,255,255,.7); font-size: 13px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--green-accent); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+  }
+  .footer-logo { font-size: 22px; font-weight: 900; color: var(--green-accent); margin-bottom: 8px; }
+  .footer-desc { font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+  /* PRAYER TIMES */
+  .prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 8px 0;
+  }
+  .prayer-item {
+    text-align: center;
+    padding: 8px 4px;
+    border-left: 1px solid #f0f0f0;
+  }
+  .prayer-item:nth-child(3n) { border-left: none; }
+  .prayer-name { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+  .prayer-time { font-size: 14px; font-weight: 700; color: var(--green); }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-main { grid-row: auto; min-height: 220px; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .cat-item:nth-child(odd) { border-left: none; }
+    .header-date { display: none; }
+    .logo-name { font-size: 26px; }
+    .top-bar-left a:not(:first-child) { display: none; }
+    .media-grid { grid-template-columns: 1fr; }
+    .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* SECTION CONTENT PAGE VIEWS */
+  .content-page { display: none; }
+  .content-page.visible { display: block; }
+  .main-content.visible { display: block; }
+  .main-content { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <a href="#">الرئيسية</a>
+      <a href="#">أكثر تعليقاً</a>
+      <a href="#">الأكثر مشاهدة</a>
+      <a href="#">آخر الأخبار</a>
+    </div>
+    <div class="top-bar-right">
+      <button class="lang-btn">FR</button>
+      <button class="lang-btn">EN</button>
+      <a href="#" class="social-icon" title="فيسبوك">f</a>
+      <a href="#" class="social-icon" title="تويتر">𝕏</a>
+      <a href="#" class="social-icon" title="يوتيوب">▶</a>
+      <a href="#" class="social-icon" title="انستغرام">◎</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showHome()">
+      <div class="logo-name">الصحيفة الخضراء</div>
+      <div class="logo-sub">أول جريدة إلكترونية مغربية تتجدد على مدار الساعة</div>
+    </div>
+    <div class="header-search">
+      <input type="text" placeholder="ابحث في الموقع..." id="search-input" onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="header-date">
+      <div class="hijri" id="hijri-date">جاري التحميل...</div>
+      <div id="gregorian-date">جاري التحميل...</div>
+    </div>
+  </div>
+</header>
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+  <div class="breaking-label">عاجل</div>
+  <div class="breaking-ticker">
+    <div class="ticker-track">
+      <span>المغرب يسجل نمواً اقتصادياً قياسياً في الربع الثالث من العام الجاري</span>
+      <span>الأمم المتحدة تدعو إلى وقف فوري لإطلاق النار في غزة</span>
+      <span>المنتخب الوطني يستعد لمباراة حاسمة في تصفيات كأس العالم</span>
+      <span>انخفاض ملحوظ في أسعار النفط العالمية مع تراجع التوترات الجيوسياسية</span>
+      <span>افتتاح المؤتمر الدولي للتنمية المستدامة بالرباط</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <div class="nav-inner">
+    <div class="nav-tab home active" onclick="showHome()" data-section="home">⌂</div>
+    <div class="nav-tab" onclick="showSection('سياسة')" data-section="سياسة">سياسة</div>
+    <div class="nav-tab" onclick="showSection('اقتصاد')" data-section="اقتصاد">اقتصاد</div>
+    <div class="nav-tab" onclick="showSection('مجتمع')" data-section="مجتمع">مجتمع</div>
+    <div class="nav-tab" onclick="showSection('رياضة')" data-section="رياضة">رياضة</div>
+    <div class="nav-tab" onclick="showSection('جهات')" data-section="جهات">جهات</div>
+    <div class="nav-tab" onclick="showSection('فن وثقافة')" data-section="فن وثقافة">فن وثقافة</div>
+    <div class="nav-tab" onclick="showSection('حوادث')" data-section="حوادث">حوادث</div>
+    <div class="nav-tab" onclick="showSection('دولي')" data-section="دولي">خارج الحدود</div>
+    <div class="nav-tab" onclick="showSection('صوت وصورة')" data-section="صوت وصورة">صوت وصورة</div>
+    <div class="nav-tab" onclick="showSection('آراء')" data-section="آراء">كُتّاب وآراء</div>
+  </div>
+</nav>
+
+<!-- SUB NAV -->
+<div class="sub-nav">
+  <div class="sub-nav-inner">
+    <div class="sub-link active" onclick="setSubNav(this,'جميع الأخبار')">جميع الأخبار</div>
+    <div class="sub-link" onclick="setSubNav(this,'الأخبار الرئيسية')">الأخبار الرئيسية</div>
+    <div class="sub-link" onclick="setSubNav(this,'الأكثر تعليقاً')">الأكثر تعليقاً</div>
+    <div class="sub-link" onclick="setSubNav(this,'الأكثر مشاهدة')">الأكثر مشاهدة</div>
+    <div class="sub-link" onclick="setSubNav(this,'حوارات')">حوارات</div>
+    <div class="sub-link" onclick="setSubNav(this,'كاريكاتير')">كاريكاتير اليوم</div>
+    <div class="sub-link" onclick="setSubNav(this,'24 ساعة')">24 ساعة</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- HOME PAGE -->
+  <div id="home-page" class="main-content">
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div>
+
+        <!-- HERO -->
+        <div class="hero-grid">
+          <div class="hero-main" onclick="openArticle('استمرار تحكم العسكر في السياسة يخلق إشكالات ديمقراطية بالجزائر')">
+            <img src="https://picsum.photos/seed/politics/600/400" alt="خبر رئيسي" loading="lazy">
+            <div class="hero-overlay">
+              <div class="category-badge">سياسة</div>
+              <h2>استمرار تحكم العسكر في السياسة يخلق إشكالات ديمقراطية ودستورية بالجزائر</h2>
+              <div class="meta">منذ ساعتين · 1234 مشاهدة</div>
+            </div>
+          </div>
+          <div class="hero-side" onclick="openArticle('المغرب يطلق مشروعاً عملاقاً للطاقة الشمسية')">
+            <img src="https://picsum.photos/seed/energy/400/200" alt="خبر ثانوي" loading="lazy">
+            <div class="hero-side-overlay">
+              <h3>المغرب يطلق مشروعاً عملاقاً للطاقة الشمسية بسعة 2500 ميغاواط</h3>
+              <div class="meta">منذ 3 ساعات</div>
+            </div>
+          </div>
+          <div class="hero-side" onclick="openArticle('الفريق الوطني يفوز بنتيجة عريضة')">
+            <img src="https://picsum.photos/seed/football/400/200" alt="رياضة" loading="lazy">
+            <div class="hero-side-overlay">
+              <h3>الفريق الوطني يفوز بنتيجة عريضة في تصفيات كأس الأمم الأفريقية</h3>
+              <div class="meta">منذ 5 ساعات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LATEST NEWS WITH TABS -->
+        <div class="section-title">
+          <span>آخر الأخبار</span>
+          <a href="#">عرض الكل ←</a>
+        </div>
+        <div class="section-box">
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'tab-all')">الكل</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-pol')">سياسة</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-eco')">اقتصاد</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-sport')">رياضة</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-soc')">مجتمع</button>
+          </div>
+
+          <!-- ALL NEWS -->
+          <div id="tab-all" class="tab-panel active">
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news1/180/130" alt="">
+              <div class="news-item-body">
+                <h3>الحكومة تُقرّ قانون المالية التعديلي وتدعو إلى تعزيز الاستثمار الخاص في المناطق الصناعية</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">اقتصاد</span>
+                  <span>منذ 30 دقيقة</span>
+                  <span>💬 45</span>
+                </div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news2/180/130" alt="">
+              <div class="news-item-body">
+                <h3>البرلمان يصادق بالأغلبية على مشروع قانون تنظيم الإضرابات بعد نقاشات مستفيضة</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">سياسة</span>
+                  <span>منذ ساعة</span>
+                  <span>💬 120</span>
+                </div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news3/180/130" alt="">
+              <div class="news-item-body">
+                <h3>منتخب المغرب للسيدات يتأهل إلى نصف نهائي كأس الأمم الأفريقية بفوز ساحق</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">رياضة</span>
+                  <span>منذ ساعتين</span>
+                  <span>💬 89</span>
+                </div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news4/180/130" alt="">
+              <div class="news-item-body">
+                <h3>وزارة الصحة تُطلق حملة وطنية للتحسيس بأخطار السكري وتدعو إلى الكشف المبكر</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">مجتمع</span>
+                  <span>منذ 3 ساعات</span>
+                  <span>💬 23</span>
+                </div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news5/180/130" alt="">
+              <div class="news-item-body">
+                <h3>مؤسسة دولية تصنف المغرب ضمن أفضل الوجهات الاستثمارية في إفريقيا لعام 2026</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">اقتصاد</span>
+                  <span>منذ 4 ساعات</span>
+                  <span>💬 67</span>
+                </div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/news6/180/130" alt="">
+              <div class="news-item-body">
+                <h3>السلطات تُوقف شبكة دولية للاتجار بالبشر كانت تنشط في عدة مدن مغربية</h3>
+                <div class="news-item-meta">
+                  <span class="cat-label">حوادث</span>
+                  <span>منذ 5 ساعات</span>
+                  <span>💬 156</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POLITICS -->
+          <div id="tab-pol" class="tab-panel">
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/pol1/180/130" alt="">
+              <div class="news-item-body">
+                <h3>البرلمان يصادق بالأغلبية على مشروع قانون تنظيم الإضرابات بعد نقاشات مستفيضة</h3>
+                <div class="news-item-meta"><span class="cat-label">سياسة</span><span>منذ ساعة</span></div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/pol2/180/130" alt="">
+              <div class="news-item-body">
+                <h3>الملك يترأس جلسة عمل خصصت لمتابعة ورش الإصلاح الجهوي الشامل</h3>
+                <div class="news-item-meta"><span class="cat-label">سياسة</span><span>منذ ساعتين</span></div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/pol3/180/130" alt="">
+              <div class="news-item-body">
+                <h3>المعارضة تطالب الحكومة بتقديم حصيلتها في مجال محاربة الفساد وتحسين مناخ الأعمال</h3>
+                <div class="news-item-meta"><span class="cat-label">سياسة</span><span>منذ 3 ساعات</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ECONOMY -->
+          <div id="tab-eco" class="tab-panel">
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/eco1/180/130" alt="">
+              <div class="news-item-body">
+                <h3>الحكومة تُقرّ قانون المالية التعديلي وتدعو إلى تعزيز الاستثمار في المناطق الصناعية</h3>
+                <div class="news-item-meta"><span class="cat-label">اقتصاد</span><span>منذ 30 دقيقة</span></div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/eco2/180/130" alt="">
+              <div class="news-item-body">
+                <h3>البنك المركزي يُبقي على سعر الفائدة الرئيسي دون تغيير في ظل استقرار نسبي للتضخم</h3>
+                <div class="news-item-meta"><span class="cat-label">اقتصاد</span><span>منذ 4 ساعات</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPORT -->
+          <div id="tab-sport" class="tab-panel">
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/sport1/180/130" alt="">
+              <div class="news-item-body">
+                <h3>منتخب المغرب للسيدات يتأهل إلى نصف نهائي كأس الأمم الأفريقية بفوز ساحق</h3>
+                <div class="news-item-meta"><span class="cat-label">رياضة</span><span>منذ ساعتين</span></div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/sport2/180/130" alt="">
+              <div class="news-item-body">
+                <h3>الرجاء الرياضي يواجه الأهلي المصري في ربع نهائي دوري أبطال أفريقيا</h3>
+                <div class="news-item-meta"><span class="cat-label">رياضة</span><span>منذ 5 ساعات</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOCIETY -->
+          <div id="tab-soc" class="tab-panel">
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/soc1/180/130" alt="">
+              <div class="news-item-body">
+                <h3>وزارة الصحة تُطلق حملة وطنية للتحسيس بأخطار السكري وتدعو إلى الكشف المبكر</h3>
+                <div class="news-item-meta"><span class="cat-label">مجتمع</span><span>منذ 3 ساعات</span></div>
+              </div>
+            </div>
+            <div class="news-item" onclick="openArticle(this.querySelector('h3').textContent)">
+              <img class="news-item-img" src="https://picsum.photos/seed/soc2/180/130" alt="">
+              <div class="news-item-body">
+                <h3>ارتفاع ملحوظ في أسعار المواد الغذائية الأساسية يُقلق المواطنين قبيل شهر رمضان</h3>
+                <div class="news-item-meta"><span class="cat-label">مجتمع</span><span>منذ 6 ساعات</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPORT SECTION -->
+        <div class="section-title">
+          <span>⚽ رياضة</span>
+          <a href="#" onclick="showSection('رياضة');return false;">المزيد ←</a>
+        </div>
+        <div class="section-box">
+          <div class="cat-grid">
+            <div class="cat-item" onclick="openArticle(this.querySelector('h4').textContent)">
+              <img src="https://picsum.photos/seed/sp1/140/110" alt="">
+              <div><h4>المنتخب الوطني يحتل المركز الثاني في تصنيف الفيفا الأخير</h4><div class="cat-item-meta">منذ ساعة</div></div>
+            </div>
+            <div class="cat-item" onclick="openArticle(this.querySelector('h4').textContent)">
+              <img src="https://picsum.photos/seed/sp2/140/110" alt="">
+              <div><h4>حكيم زياش يقرر الاعتزال الدولي نهاية الموسم الحالي</h4><div class="cat-item-meta">منذ 2 ساعة</div></div>
+            </div>
+            <div class="cat-item" onclick="openArticle(this.querySelector('h4').textContent)">
+              <img src="https://picsum.photos/seed/sp3/140/110" alt="">
+              <div><h4>الوداد يُعزز صدارته للبطولة بفوز مثير في الدار البيضاء</h4><div class="cat-item-meta">منذ 4 ساعات</div></div>
+            </div>
+            <div class="cat-item" onclick="openArticle(this.querySelector('h4').textContent)">
+              <img src="https://picsum.photos/seed/sp4/140/110" alt="">
+              <div><h4>المغرب يفوز بحق تنظيم بطولة كأس العالم للشباب 2027</h4><div class="cat-item-meta">منذ 6 ساعات</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPINIONS -->
+        <div class="section-title">
+          <span>✍ كُتّاب وآراء</span>
+          <a href="#" onclick="showSection('آراء');return false;">المزيد ←</a>
+        </div>
+        <div class="section-box">
+          <div class="opinion-item" onclick="openArticle('الديمقراطية في زمن الشعبوية')">
+            <div class="opinion-avatar">م</div>
+            <div class="opinion-body">
+              <h4>الديمقراطية في زمن الشعبوية: تحديات الحاضر وآفاق المستقبل</h4>
+              <div class="opinion-author">محمد العمراني</div>
+            </div>
+          </div>
+          <div class="opinion-item" onclick="openArticle('الاقتصاد المغربي: إلى أين؟')">
+            <div class="opinion-avatar">ف</div>
+            <div class="opinion-body">
+              <h4>الاقتصاد المغربي بين رهانات التنمية ومتطلبات العدالة الاجتماعية</h4>
+              <div class="opinion-author">فاطمة الزهراء بنعلي</div>
+            </div>
+          </div>
+          <div class="opinion-item" onclick="openArticle('التعليم والمستقبل')">
+            <div class="opinion-avatar">ع</div>
+            <div class="opinion-body">
+              <h4>إصلاح التعليم: ضرورة حتمية أم رهان خاسر في السياق المغربي؟</h4>
+              <div class="opinion-author">عبد الرحيم المنار</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO SECTION -->
+        <div class="section-title">
+          <span>📺 صوت وصورة</span>
+          <a href="#" onclick="showSection('صوت وصورة');return false;">المزيد ←</a>
+        </div>
+        <div class="section-box">
+          <div class="media-grid">
+            <div class="media-card" onclick="openArticle('مقابلة مع رئيس الحكومة')">
+              <img src="https://picsum.photos/seed/vid1/300/180" alt="">
+              <div class="media-play">▶</div>
+              <div class="media-caption">مقابلة مع رئيس الحكومة حول الإصلاحات الاقتصادية</div>
+            </div>
+            <div class="media-card" onclick="openArticle('تقرير حول الفقر')">
+              <img src="https://picsum.photos/seed/vid2/300/180" alt="">
+              <div class="media-play">▶</div>
+              <div class="media-caption">تقرير ميداني حول ظاهرة الفقر الحضري</div>
+            </div>
+            <div class="media-card" onclick="openArticle('حوار مع المدرب الوطني')">
+              <img src="https://picsum.photos/seed/vid3/300/180" alt="">
+              <div class="media-play">▶</div>
+              <div class="media-caption">حوار خاص مع المدرب الوطني قبيل المباراة الحاسمة</div>
+            </div>
+            <div class="media-card" onclick="openArticle('جولة في أسواق الرباط')">
+              <img src="https://picsum.photos/seed/vid4/300/180" alt="">
+              <div class="media-play">▶</div>
+              <div class="media-caption">جولة في أسواق الرباط ومراكش</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end left col -->
+
+      <!-- SIDEBAR -->
+      <aside>
+
+        <!-- PRAYER TIMES -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">🕌</span> مواقيت الصلاة - الرباط</div>
+          <div class="prayer-grid">
+            <div class="prayer-item"><div class="prayer-name">الفجر</div><div class="prayer-time">04:32</div></div>
+            <div class="prayer-item"><div class="prayer-name">الشروق</div><div class="prayer-time">06:10</div></div>
+            <div class="prayer-item"><div class="prayer-name">الظهر</div><div class="prayer-time">13:08</div></div>
+            <div class="prayer-item"><div class="prayer-name">العصر</div><div class="prayer-time">16:45</div></div>
+            <div class="prayer-item"><div class="prayer-name">المغرب</div><div class="prayer-time">20:12</div></div>
+            <div class="prayer-item"><div class="prayer-name">العشاء</div><div class="prayer-time">21:35</div></div>
+          </div>
+        </div>
+
+        <!-- WEATHER -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">🌤</span> الطقس</div>
+          <div class="weather-widget">
+            <div class="weather-city">الرباط، المغرب</div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <div style="font-size:40px;line-height:1;">⛅</div>
+              <div>
+                <div class="weather-temp">24°</div>
+                <div class="weather-desc">غائم جزئياً</div>
+              </div>
+            </div>
+            <div class="weather-row">
+              <div class="weather-stat"><strong>18°</strong>أدنى</div>
+              <div class="weather-stat"><strong>26°</strong>أعلى</div>
+              <div class="weather-stat"><strong>65%</strong>رطوبة</div>
+              <div class="weather-stat"><strong>12km/h</strong>رياح</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOST READ -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">🔥</span> الأكثر قراءة</div>
+          <div>
+            <div class="most-read-item" onclick="openArticle('الحكومة تُقر مشروع الميزانية الجديدة')">
+              <div class="rank">1</div>
+              <div><div class="most-read-text">الحكومة تُقر مشروع الميزانية الجديدة وسط جدل واسع حول الضرائب</div><div class="most-read-meta">45,231 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('فضيحة تهزّ الكرة المغربية')">
+              <div class="rank">2</div>
+              <div><div class="most-read-text">فضيحة تهزّ الكرة المغربية وتنتهي باعتقال مسؤولين بارزين</div><div class="most-read-meta">38,102 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('ارتفاع قياسي في أسعار السكن')">
+              <div class="rank">3</div>
+              <div><div class="most-read-text">ارتفاع قياسي في أسعار السكن يُعمّق أزمة الطبقة المتوسطة المغربية</div><div class="most-read-meta">29,876 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('المغرب يحتضن قمة إفريقية استثنائية')">
+              <div class="rank">4</div>
+              <div><div class="most-read-text">المغرب يحتضن قمة إفريقية استثنائية لبحث قضايا الأمن والتنمية</div><div class="most-read-meta">21,543 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('اكتشاف علمي مغربي مذهل')">
+              <div class="rank">5</div>
+              <div><div class="most-read-text">باحثون مغاربة يكتشفون علاجاً واعداً لأحد أمراض الجهاز العصبي</div><div class="most-read-meta">18,900 مشاهدة</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AD -->
+        <div class="ad-placeholder">
+          <span>📢</span>
+          <div>إعلانكم هنا</div>
+          <div style="font-size:10px;">300 × 250</div>
+        </div>
+
+        <!-- MOST COMMENTED -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">💬</span> الأكثر تعليقاً</div>
+          <div>
+            <div class="most-read-item" onclick="openArticle('قانون الإضراب يُشعل جدلاً واسعاً')">
+              <div class="rank">1</div>
+              <div><div class="most-read-text">قانون الإضراب يُشعل جدلاً واسعاً بين النقابات والحكومة</div><div class="most-read-meta">892 تعليق</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('مباراة الوداد والرجاء')">
+              <div class="rank">2</div>
+              <div><div class="most-read-text">مباراة الوداد والرجاء تُشعل مواقع التواصل الاجتماعي</div><div class="most-read-meta">756 تعليق</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('أزمة الماء تضرب مناطق عدة')">
+              <div class="rank">3</div>
+              <div><div class="most-read-text">أزمة الماء تضرب مناطق عدة وتُثير غضباً شعبياً واسع النطاق</div><div class="most-read-meta">634 تعليق</div></div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div><!-- end main-grid -->
+  </div><!-- end home-page -->
+
+  <!-- SECTION PAGE (shown when nav tab clicked) -->
+  <div id="section-page" style="display:none;">
+    <div class="main-grid">
+      <div id="section-content"></div>
+      <aside>
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">🔥</span> الأكثر قراءة</div>
+          <div>
+            <div class="most-read-item" onclick="openArticle('خبر مهم 1')">
+              <div class="rank">1</div>
+              <div><div class="most-read-text">الحكومة تُقر مشروع الميزانية الجديدة وسط جدل واسع</div><div class="most-read-meta">45,231 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('خبر مهم 2')">
+              <div class="rank">2</div>
+              <div><div class="most-read-text">فضيحة تهزّ الكرة المغربية وتنتهي باعتقال مسؤولين</div><div class="most-read-meta">38,102 مشاهدة</div></div>
+            </div>
+            <div class="most-read-item" onclick="openArticle('خبر مهم 3')">
+              <div class="rank">3</div>
+              <div><div class="most-read-text">ارتفاع قياسي في أسعار السكن يُعمّق أزمة الطبقة المتوسطة</div><div class="most-read-meta">29,876 مشاهدة</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-placeholder"><span>📢</span><div>إعلانكم هنا</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ARTICLE PAGE -->
+  <div id="article-page" style="display:none;">
+    <div class="main-grid">
+      <div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:24px;box-shadow:var(--card-shadow);">
+          <div id="article-category" style="color:var(--green);font-size:13px;font-weight:700;margin-bottom:8px;"></div>
+          <h1 id="article-title" style="font-size:22px;font-weight:900;line-height:1.5;margin-bottom:14px;"></h1>
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <span style="font-size:12px;color:var(--text-muted);">✏️ محرر الموقع</span>
+            <span style="font-size:12px;color:var(--text-muted);">🕐 منذ ساعتين</span>
+            <span style="font-size:12px;color:var(--text-muted);">👁 1,234 مشاهدة</span>
+            <span style="font-size:12px;color:var(--text-muted);">💬 45 تعليق</span>
+          </div>
+          <img id="article-img" src="" alt="" style="width:100%;height:300px;object-fit:cover;border-radius:4px;margin-bottom:16px;">
+          <div id="article-body" style="font-family:'Noto Naskh Arabic',serif;font-size:16px;line-height:2;color:#333;"></div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;">
+            <button onclick="shareArticle()" style="background:var(--green);color:#fff;border:none;padding:8px 20px;border-radius:4px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;">مشاركة ↗</button>
+            <button onclick="showHome()" style="background:#f0f0f0;color:var(--text);border:none;padding:8px 20px;border-radius:4px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;">← العودة</button>
+          </div>
+          <!-- COMMENTS -->
+          <div style="margin-top:24px;">
+            <div style="background:var(--green);color:#fff;padding:8px 14px;font-weight:700;font-size:14px;border-radius:4px 4px 0 0;">التعليقات</div>
+            <div style="border:1px solid var(--border);border-top:none;padding:14px;border-radius:0 0 4px 4px;">
+              <textarea id="comment-input" placeholder="أضف تعليقك هنا..." style="width:100%;height:80px;border:1px solid var(--border);border-radius:4px;padding:10px;font-family:'Cairo',sans-serif;font-size:13px;direction:rtl;resize:none;outline:none;"></textarea>
+              <button onclick="addComment()" style="background:var(--green);color:#fff;border:none;padding:8px 20px;border-radius:4px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;margin-top:8px;">إرسال التعليق</button>
+              <div id="comments-list" style="margin-top:14px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="sidebar-widget">
+          <div class="widget-title"><span class="icon">📌</span> أخبار ذات صلة</div>
+          <div>
+            <div class="news-item" onclick="openArticle('خبر ذو صلة 1')">
+              <img class="news-item-img" src="https://picsum.photos/seed/rel1/180/130" alt="">
+              <div class="news-item-body"><h3>مشاورات مكثفة بين الحكومة والفرقاء الاجتماعيين حول قوانين الشغل</h3><div class="news-item-meta"><span>منذ 3 ساعات</span></div></div>
+            </div>
+            <div class="news-item" onclick="openArticle('خبر ذو صلة 2')">
+              <img class="news-item-img" src="https://picsum.photos/seed/rel2/180/130" alt="">
+              <div class="news-item-body"><h3>الاتحاد الأوروبي يُعبّر عن قلقه إزاء الأوضاع الإنسانية في المنطقة</h3><div class="news-item-meta"><span>منذ 5 ساعات</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-placeholder"><span>📢</span><div>إعلانكم هنا</div></div>
+      </aside>
+    </div>
+  </div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-logo">الصحيفة الخضراء</div>
+      <div class="footer-desc">أول جريدة إلكترونية مغربية تتجدد على مدار الساعة. نقدم لكم أحدث الأخبار المحلية والدولية بموضوعية وحيادية تامة.</div>
+    </div>
+    <div class="footer-col">
+      <h5>الأقسام</h5>
+      <ul>
+        <li><a href="#" onclick="showSection('سياسة');return false;">سياسة</a></li>
+        <li><a href="#" onclick="showSection('اقتصاد');return false;">اقتصاد</a></li>
+        <li><a href="#" onclick="showSection('مجتمع');return false;">مجتمع</a></li>
+        <li><a href="#" onclick="showSection('رياضة');return false;">رياضة</a></li>
+        <li><a href="#" onclick="showSection('فن وثقافة');return false;">فن وثقافة</a></li>
+        <li><a href="#" onclick="showSection('دولي');return false;">خارج الحدود</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>روابط مفيدة</h5>
+      <ul>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">اتصل بنا</a></li>
+        <li><a href="#">الإشهار</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="#">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>تابعونا</h5>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;">فيسبوك</a>
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;">تويتر</a>
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;">يوتيوب</a>
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;">انستغرام</a>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);">تطبيق الجريدة متاح على:</div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:5px 10px;border-radius:4px;font-size:11px;">App Store</a>
+        <a href="#" style="background:rgba(255,255,255,0.1);color:#fff;padding:5px 10px;border-radius:4px;font-size:11px;">Google Play</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 الصحيفة الخضراء - جميع الحقوق محفوظة | تصميم وتطوير: فريق التقنية
+  </div>
+</footer>
+
+<script>
+// ===== DATE =====
+function setDates() {
+  const now = new Date();
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  document.getElementById('gregorian-date').textContent = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+  // Simple Hijri approximation
+  const hijriYear = Math.floor((now.getFullYear() - 622) * 1.030684) + 1;
+  const hijriMonths = ['محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الثانية','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  const hijriMonth = hijriMonths[now.getMonth()];
+  document.getElementById('hijri-date').textContent = now.getDate() + ' ' + hijriMonth + ' ' + hijriYear + 'هـ';
+}
+setDates();
+
+// ===== NAV =====
+function showHome() {
+  document.getElementById('home-page').style.display = 'block';
+  document.getElementById('section-page').style.display = 'none';
+  document.getElementById('article-page').style.display = 'none';
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.nav-tab.home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+const sectionData = {
+  'سياسة': { icon: '🏛', articles: [
+    { title: 'البرلمان يصادق بالأغلبية على مشروع قانون تنظيم الإضرابات', meta: 'منذ ساعة · 💬 120', img: 'pol1' },
+    { title: 'الملك يترأس جلسة عمل خصصت لمتابعة ورش الإصلاح الجهوي الشامل', meta: 'منذ ساعتين · 💬 89', img: 'pol2' },
+    { title: 'المعارضة تطالب الحكومة بتقديم حصيلتها في مجال محاربة الفساد', meta: 'منذ 3 ساعات · 💬 67', img: 'pol3' },
+    { title: 'الحكومة تُقرّ حزمة إصلاحات اجتماعية تشمل رفع الحد الأدنى للأجور', meta: 'منذ 4 ساعات · 💬 45', img: 'pol4' },
+    { title: 'اجتماع طارئ لمجلس الحكومة لبحث مستجدات الوضع الأمني في المنطقة', meta: 'منذ 5 ساعات · 💬 34', img: 'pol5' },
+    { title: 'مسيرة حاشدة في الرباط تطالب بإصلاحات دستورية عميقة', meta: 'منذ 6 ساعات · 💬 201', img: 'pol6' },
+  ]},
+  'اقتصاد': { icon: '💹', articles: [
+    { title: 'الحكومة تُقرّ قانون المالية التعديلي وتدعو إلى تعزيز الاستثمار', meta: 'منذ 30 دقيقة · 💬 45', img: 'eco1' },
+    { title: 'البنك المركزي يُبقي على سعر الفائدة في ظل استقرار التضخم', meta: 'منذ 2 ساعة · 💬 32', img: 'eco2' },
+    { title: 'مؤسسة دولية تصنف المغرب ضمن أفضل الوجهات الاستثمارية في أفريقيا', meta: 'منذ 4 ساعات · 💬 67', img: 'eco3' },
+    { title: 'ارتفاع ملحوظ في صادرات الفوسفاط المغربي إلى الأسواق الآسيوية', meta: 'منذ 5 ساعات · 💬 23', img: 'eco4' },
+    { title: 'شركة دولية تعلن عن استثمار بمليار دولار في البنية التحتية المغربية', meta: 'منذ 6 ساعات · 💬 89', img: 'eco5' },
+  ]},
+  'مجتمع': { icon: '👥', articles: [
+    { title: 'وزارة الصحة تُطلق حملة وطنية للتحسيس بأخطار السكري', meta: 'منذ 3 ساعات · 💬 23', img: 'soc1' },
+    { title: 'ارتفاع ملحوظ في أسعار المواد الغذائية يُقلق المواطنين', meta: 'منذ 4 ساعات · 💬 156', img: 'soc2' },
+    { title: 'مبادرة مجتمعية تحصد جائزة دولية في مجال التنمية البشرية', meta: 'منذ 5 ساعات · 💬 45', img: 'soc3' },
+    { title: 'إطلاق برنامج وطني للحد من ظاهرة التسرب المدرسي في المناطق النائية', meta: 'منذ 6 ساعات · 💬 78', img: 'soc4' },
+  ]},
+  'رياضة': { icon: '⚽', articles: [
+    { title: 'منتخب المغرب للسيدات يتأهل إلى نصف نهائي كأس الأمم الأفريقية', meta: 'منذ ساعتين · 💬 89', img: 'sport1' },
+    { title: 'الرجاء الرياضي يواجه الأهلي المصري في ربع نهائي دوري الأبطال', meta: 'منذ 3 ساعات · 💬 234', img: 'sport2' },
+    { title: 'المنتخب الوطني يحتل المركز الثاني في تصنيف الفيفا الشهري', meta: 'منذ 4 ساعات · 💬 112', img: 'sp1' },
+    { title: 'الوداد يُعزز صدارته للبطولة بفوز مثير في الدار البيضاء', meta: 'منذ 5 ساعات · 💬 187', img: 'sp3' },
+    { title: 'المغرب يفوز بحق تنظيم بطولة كأس العالم للشباب 2027', meta: 'منذ 6 ساعات · 💬 321', img: 'sp4' },
+  ]},
+  'جهات': { icon: '🗺', articles: [
+    { title: 'مجلس جهة مراكش آسفي يُصادق على ميزانية التنمية الترابية', meta: 'منذ ساعة · 💬 12', img: 'reg1' },
+    { title: 'طنجة: مشاريع استثمارية ضخمة تُعزز مكانة المدينة الاقتصادية', meta: 'منذ 3 ساعات · 💬 45', img: 'reg2' },
+    { title: 'الدار البيضاء: إطلاق مشروع النقل الحضري السريع الجديد', meta: 'منذ 5 ساعات · 💬 89', img: 'reg3' },
+    { title: 'العيون: انطلاق أشغال مشروع الطريق السيار الرابط بالداخلة', meta: 'منذ 6 ساعات · 💬 56', img: 'reg4' },
+  ]},
+  'فن وثقافة': { icon: '🎭', articles: [
+    { title: 'مهرجان موازين يستقطب نجوماً عالميين في نسخته الخمسين', meta: 'منذ ساعة · 💬 34', img: 'art1' },
+    { title: 'روائي مغربي يفوز بجائزة البوكر العربية لعام 2026', meta: 'منذ 3 ساعات · 💬 67', img: 'art2' },
+    { title: 'معرض دولي للفن التشكيلي المغربي يُقام بباريس لأول مرة', meta: 'منذ 4 ساعات · 💬 23', img: 'art3' },
+    { title: 'السينما المغربية تتألق في مهرجان كان بعدد من الأفلام المتميزة', meta: 'منذ 5 ساعات · 💬 78', img: 'art4' },
+  ]},
+  'حوادث': { icon: '🚨', articles: [
+    { title: 'السلطات تُوقف شبكة دولية للاتجار بالبشر كانت تنشط في عدة مدن', meta: 'منذ 5 ساعات · 💬 156', img: 'news6' },
+    { title: 'حريق ضخم يلتهم مستودعاً تجارياً في الدار البيضاء دون إصابات', meta: 'منذ 6 ساعات · 💬 89', img: 'acc1' },
+    { title: 'الأمن يُفكك عصابة متخصصة في تهريب الأموال عبر الحدود', meta: 'منذ 7 ساعات · 💬 112', img: 'acc2' },
+    { title: 'كارثة سير في الطريق الساحلية توقع عدداً من الضحايا والمصابين', meta: 'منذ 8 ساعات · 💬 234', img: 'acc3' },
+  ]},
+  'دولي': { icon: '🌍', articles: [
+    { title: 'الأمم المتحدة تدعو إلى وقف فوري لإطلاق النار في غزة', meta: 'منذ ساعة · 💬 456', img: 'int1' },
+    { title: 'قمة مجموعة السبع تبحث تداعيات الأزمات الاقتصادية العالمية', meta: 'منذ 3 ساعات · 💬 123', img: 'int2' },
+    { title: 'روسيا وأوكرانيا تعودان إلى طاولة المفاوضات في إطار وساطة دولية', meta: 'منذ 4 ساعات · 💬 234', img: 'int3' },
+    { title: 'الصين تُعلن عن خطة طموحة لإصلاح منظومة التجارة الدولية', meta: 'منذ 5 ساعات · 💬 89', img: 'int4' },
+  ]},
+  'صوت وصورة': { icon: '📺', articles: [
+    { title: 'مقابلة حصرية مع رئيس الحكومة حول الإصلاحات الاقتصادية المرتقبة', meta: 'منذ ساعة · ▶ فيديو', img: 'vid1' },
+    { title: 'تقرير ميداني: الواقع الصعب لسكان الأحياء الهامشية في الكبرى', meta: 'منذ 3 ساعات · ▶ فيديو', img: 'vid2' },
+    { title: 'حوار مع أبرز المحللين السياسيين حول المشهد الإقليمي', meta: 'منذ 5 ساعات · ▶ فيديو', img: 'vid3' },
+    { title: 'جولة في أسواق المدن المغربية: تراث وحداثة وتقاليد متجذرة', meta: 'منذ 6 ساعات · ▶ فيديو', img: 'vid4' },
+  ]},
+  'آراء': { icon: '✍', articles: [
+    { title: 'الديمقراطية في زمن الشعبوية: تحديات الحاضر وآفاق المستقبل', meta: 'محمد العمراني · منذ ساعة', img: 'op1' },
+    { title: 'الاقتصاد المغربي بين رهانات التنمية ومتطلبات العدالة الاجتماعية', meta: 'فاطمة بنعلي · منذ 3 ساعات', img: 'op2' },
+    { title: 'إصلاح التعليم: ضرورة حتمية أم رهان خاسر في السياق المغربي؟', meta: 'عبد الرحيم المنار · منذ 5 ساعات', img: 'op3' },
+    { title: 'المغرب والتحديات الجيوسياسية: قراءة في الخريطة الجديدة', meta: 'يوسف الحسناوي · منذ 6 ساعات', img: 'op4' },
+  ]},
+};
+
+function showSection(name) {
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('article-page').style.display = 'none';
+  document.getElementById('section-page').style.display = 'block';
+
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.section === name);
+  });
+
+  const data = sectionData[name] || { icon: '📰', articles: [] };
+  let html = `<div class="section-title">${data.icon} ${name} <a href="#">عرض الكل ←</a></div><div class="section-box">`;
+
+  if (data.articles.length === 0) {
+    html += '<p style="padding:20px;color:var(--text-muted);">لا توجد مقالات في هذا القسم حالياً.</p>';
+  } else {
+    data.articles.forEach(a => {
+      html += `
+        <div class="news-item" onclick="openArticle('${a.title.replace(/'/g,"\\'")}')">
+          <img class="news-item-img" src="https://picsum.photos/seed/${a.img}/180/130" alt="">
+          <div class="news-item-body">
+            <h3>${a.title}</h3>
+            <div class="news-item-meta"><span class="cat-label">${name}</span><span>${a.meta}</span></div>
+          </div>
+        </div>`;
+    });
+  }
+  html += '</div>';
+  document.getElementById('section-content').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+// ===== ARTICLE =====
+function openArticle(title) {
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('section-page').style.display = 'none';
+  document.getElementById('article-page').style.display = 'block';
+
+  document.getElementById('article-title').textContent = title;
+  document.getElementById('article-category').textContent = '📂 سياسة / آخر الأخبار';
+
+  const seed = Math.floor(Math.random()*1000);
+  document.getElementById('article-img').src = `https://picsum.photos/seed/${seed}/800/400`;
+
+  document.getElementById('article-body').innerHTML = `
+    <p>في سياق متسارع تتشابك فيه المستجدات الداخلية والإقليمية، كشف المصدر المعني عن تفاصيل هامة تخص الملف المطروح للنقاش، مؤكداً أن المعطيات المتاحة تستدعي قراءة متأنية ومعمّقة تأخذ بعين الاعتبار المعطيات الجيوسياسية والاقتصادية المتشابكة.</p>
+    <p>وتُشير المعطيات المتوفرة إلى أن الوضع يسير نحو منحى يستدعي المتابعة الدقيقة، في ظل تصاعد الاهتمام الشعبي والرسمي بهذا الملف الذي بات يستقطب اهتمام مختلف الفاعلين السياسيين والاجتماعيين.</p>
+    <blockquote style="border-right: 4px solid var(--green); padding: 10px 16px; background: var(--green-light); margin: 16px 0; border-radius: 0 4px 4px 0; font-style: italic;">
+      "المرحلة تستوجب الحكمة والتدبير الرشيد، والعمل المشترك من أجل تجاوز التحديات التي تواجه المجتمع"
+    </blockquote>
+    <p>ويرى عدد من المحللين والمتخصصين أن المعطيات الراهنة تتطلب تعاملاً استراتيجياً يجمع بين الحزم في اتخاذ القرار والمرونة في التعامل مع مختلف الفرقاء، مع ضرورة الحفاظ على التوازن الدقيق الذي يضمن تحقيق الأهداف المنشودة.</p>
+    <p>وفي المقابل، يُطالب الرأي العام بمزيد من الشفافية والوضوح في التعامل مع هذا الملف، داعياً إلى تضافر جهود جميع الأطراف للخروج بحلول ناجعة ومستدامة تصبّ في مصلحة المواطن وتعزز مسيرة التنمية الشاملة.</p>
+    <p>وتتابع الجريدة الإلكترونية هذا الملف عن كثب، وستنقل لقرائها الكرام كل المستجدات فور توفرها بما يضمن الإعلام الدقيق والموثوق.</p>
+  `;
+
+  document.getElementById('comments-list').innerHTML = `
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <div style="margin-bottom:12px;padding:10px;background:#f9f9f9;border-radius:4px;">
+        <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px;">محمد الريسوني</div>
+        <div style="font-size:13px;">موضوع مهم جداً يستحق المتابعة. شكراً للصحيفة على هذا التغطية المتميزة.</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">منذ 30 دقيقة</div>
+      </div>
+      <div style="margin-bottom:12px;padding:10px;background:#f9f9f9;border-radius:4px;">
+        <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px;">فاطمة الزهري</div>
+        <div style="font-size:13px;">نتمنى أن يجد هذا الملف حلاً ناجعاً في القريب العاجل لصالح المواطن المغربي.</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">منذ ساعة</div>
+      </div>
+    </div>
+  `;
+
+  window.scrollTo(0, 0);
+}
+
+function addComment() {
+  const input = document.getElementById('comment-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const list = document.getElementById('comments-list');
+  const div = document.createElement('div');
+  div.style.cssText = 'margin-bottom:12px;padding:10px;background:#f9f9f9;border-radius:4px;';
+  div.innerHTML = `
+    <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:4px;">زائر</div>
+    <div style="font-size:13px;">${text}</div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">الآن</div>
+  `;
+  list.insertBefore(div, list.firstChild);
+  input.value = '';
+}
+
+function shareArticle() {
+  if (navigator.share) {
+    navigator.share({ title: document.getElementById('article-title').textContent, url: window.location.href });
+  } else {
+    alert('رابط المقالة: ' + window.location.href);
+  }
+}
+
+// ===== TABS =====
+function switchTab(btn, panelId) {
+  btn.closest('.section-box').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.closest('.section-box').querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ===== SUB NAV =====
+function setSubNav(el, label) {
+  document.querySelectorAll('.sub-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===== SEARCH =====
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim();
+  if (!q) return;
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('section-page').style.display = 'block';
+  document.getElementById('article-page').style.display = 'none';
+
+  const fakeResults = [
+    { title: 'نتيجة بحث: ' + q + ' في السياق المغربي الراهن', img: 'res1' },
+    { title: 'تحليل: تداعيات ' + q + ' على المجتمع والاقتصاد', img: 'res2' },
+    { title: 'تقرير شامل حول ' + q + ': الأسباب والنتائج والحلول', img: 'res3' },
+  ];
+  let html = `<div class="section-title">🔍 نتائج البحث: "${q}" <span style="font-size:12px;font-weight:400;">${fakeResults.length} نتيجة</span></div><div class="section-box">`;
+  fakeResults.forEach(a => {
+    html += `<div class="news-item" onclick="openArticle('${a.title.replace(/'/g,"\\'")}')">
+      <img class="news-item-img" src="https://picsum.photos/seed/${a.img}/180/130" alt="">
+      <div class="news-item-body"><h3>${a.title}</h3><div class="news-item-meta"><span>منذ ساعة</span></div></div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('section-content').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('search-input').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+</script>
+</body>
+</html>
